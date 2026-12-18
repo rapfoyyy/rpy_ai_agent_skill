@@ -1,56 +1,156 @@
 # RAPOY AI SYSTEM
 
-A security-conscious, testable foundation for a multi-agent software engineering studio.
+**A security-conscious foundation for a modular, multi-agent software engineering system.**
 
-**Status:** working local MVP, not a production-ready autonomous agent platform. It does not yet call an LLM, execute arbitrary commands, deploy, or provide a web dashboard. Those capabilities require separately implemented, reviewed adapters.
+RAPOY AI SYSTEM is a structured engineering framework designed to organize, coordinate, and govern specialized AI agents throughout the software development lifecycle.
 
-## Quick start (Windows PowerShell)
+Its goal is to establish a controlled environment where specialized agents can operate under defined responsibilities, permissions, workflows, engineering standards, and security policies.
 
-1. Extract this ZIP.
-2. Open the extracted `rapoy-ai-system` folder in Antigravity (File > Open Folder), or use any editor.
-3. Install Python 3.11+ and run:
+## Project Status
+
+**Working Local MVP — Not Production Ready**
+
+The current implementation provides a functional local foundation for agent management, task orchestration, permission enforcement, evidence tracking, and controlled file operations.
+
+It does not yet include live LLM integration, autonomous command execution, deployment capabilities, or a web dashboard.
+
+## Core Capabilities
+
+- **Agent Registry:** Registered agent identities with scoped capabilities and permissions.
+- **Task Orchestration:** Structured task lifecycle with authorized state transitions.
+- **Access Control:** Actor permissions and separation of duties.
+- **Evidence Tracking:** Immutable task evidence records and audit history.
+- **File Gateway:** Controlled file operations within an isolated workspace root.
+- **Persistence:** Local SQLite database for task and audit records.
+- **Security Controls:** Fail-closed architecture with restricted tool access.
+- **Automated Testing:** Behavioral tests and negative security tests.
+- **CI Integration:** Automated repository checks.
+
+## System Architecture
+
+The current MVP follows a local, controlled architecture:
+
+`Trusted Caller → Agent Registry → Task Engine → File Gateway → SQLite Task Store`
+
+Each component has a defined responsibility and operates within explicit boundaries.
+
+Future architecture may introduce:
+- LLM and agent SDK integration.
+- Authenticated API and orchestration services.
+- Web-based management dashboard.
+- Isolated execution environments.
+- CI/CD and deployment adapters.
+- Human approval and review interfaces.
+
+These capabilities are planned extensions, not currently implemented features.
+
+## Agent Organization
+
+The repository defines specialized agent roles covering different areas of software engineering:
+
+- Architecture
+- Backend Development
+- Frontend Development
+- UI/UX Design
+- Database Engineering
+- Security
+- Quality Assurance
+- DevOps
+- Performance
+- Accessibility
+- Creative Direction
+- Content
+- Integration
+- Release Management
+
+These are currently agent specifications and operational charters, not independently deployed autonomous agents.
+
+## Engineering Standards
+
+RAPOY AI SYSTEM includes centralized standards covering:
+
+- Code quality
+- Runtime security
+- Testing practices
+- Anti-slop engineering principles
+
+Operational workflows define task delegation, review policies, security gates, failure recovery, and release procedures.
+
+## Repository Structure
+
+```text
+rapoy-ai-system/
+├── .github/       CI workflows
+├── agents/        Specialized agent charters
+├── docs/          Architecture and technical documentation
+├── examples/      Example task specifications
+├── scripts/       Development utilities
+├── src/           Core system implementation
+├── standards/     Engineering and security standards
+├── tests/         Automated test suite
+├── workflows/     Operational workflows
+│
+├── AGENTS.md
+├── ENGINEERING_STANDARDS.md
+├── QUICKSTART_WINDOWS.md
+├── pyproject.toml
+└── README.md
+```
+
+## Technical Foundation
+
+- Python 3.11+
+- SQLite
+- Pytest
+- Ruff
+- GitHub Actions
+
+The current MVP does not require paid APIs or external services.
+
+## Security Principles
+
+Security is a foundational design requirement.
+
+- Least-privilege access.
+- Explicit capability boundaries.
+- Separation of duties.
+- Controlled file operations.
+- Fail-closed behavior.
+- Auditable task transitions.
+- Independent review before privileged integrations.
+
+**Important:** Python-level file restrictions are not an operating-system sandbox. Untrusted code requires properly isolated execution environments with restricted credentials and resource/network limits.
+
+A local SQLite database is also not tamper-proof. Production deployment requires additional security infrastructure.
+
+## Development & Testing
+
+The project can be installed and tested locally using Python 3.11+.
 
 ```powershell
-py -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m rapoy_core demo
 ```
 
-If `py` is unavailable, use `python` instead. The MVP itself has no paid API or external services.
+The local demo runs a deterministic task workflow and produces a JSON summary without modifying external projects.
 
-## What works
+## Development Roadmap
 
-- Registered, scoped agent identities and capabilities
-- Task state machine with actor permissions, separation of duties, and immutable evidence records
-- SQLite persistence and audit trail
-- File read/write gateway using an isolated workspace root; protected files and symlinks denied
-- Local deterministic demo, automated tests, CI
-- Fail-closed design: no shell, internet, secrets, database, or deployment tool is exposed
+Future development is guided by `docs/IMPLEMENTATION_PLAN.md`.
 
-## Important limitations
+Priority areas include:
+1. Strengthening identity and authorization.
+2. Implementing reviewed LLM and agent adapters.
+3. Developing controlled execution environments.
+4. Building authenticated orchestration services.
+5. Introducing human approval and production audit infrastructure.
+6. Developing a centralized management dashboard.
 
-- Python-level file restrictions are not an OS sandbox. Run untrusted code only in a properly isolated container/VM, with nonprivileged credentials and resource/network limits.
-- A Git worktree isolates source changes, not hostile execution.
-- A local SQLite database is not tamper-proof. Production needs authenticated identities, a hardened audit store, concurrency control, and secure approval UI.
-- A passing test suite cannot guarantee zero bugs. No AI output is automatically trusted.
-- Do not put real API keys in this repository.
+All privileged integrations must operate through trusted gateways and undergo independent security review.
 
-## Layout
+---
 
-- `src/rapoy_core/`: runnable foundation
-- `tests/`: behavior and negative security tests
-- `agents/`: agent charters
-- `workflows/`: operating policies
-- `standards/`: engineering and security rules
-- `docs/`: architecture, threat model, implementation plan
-- `examples/`: example task specification
-- `.github/workflows/`: automated checks
-
-## Demo
-
-`python -m rapoy_core demo` creates a temporary workspace and database, registers three roles, runs a task through authorized transitions with evidence, and prints a JSON summary. It does not modify LINGROW or another project.
-
-## Future integration
-
-Read `docs/IMPLEMENTATION_PLAN.md` before connecting an LLM, terminal, network, secrets, deployment, or production data. All adapters must route through a trusted gateway and undergo independent review.
+**RAPOY AI SYSTEM**  
+*Structured Intelligence. Controlled Execution. Reliable Engineering.*
