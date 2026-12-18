@@ -1,0 +1,2 @@
+# Anti-Slop Design and Code
+Every element needs a purpose. Avoid generic hero copy, fake testimonials, dead UI, gratuitous glass effects, random icons, mismatched components, unnecessary abstractions and placeholder functionality passed off as complete. Preserve existing product identity; responsive, accessible, performant, consistent. Show actual before/after evidence and measured improvements, not hype.

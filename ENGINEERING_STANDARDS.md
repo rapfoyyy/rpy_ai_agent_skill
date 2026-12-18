@@ -1,0 +1,11 @@
+# Engineering Standards v4.0
+- Correctness over speed; small reviewable diffs; explicit requirements and non-goals.
+- Keep modules cohesive and interfaces typed. No speculative abstraction or unnecessary dependencies.
+- Validate all untrusted inputs; parameterize SQL; encode output; enforce authentication and authorization independently; protect secrets, sessions and CSRF as applicable.
+- Test happy path, failure path, permission denial, boundary conditions, and regressions. Record exact evidence.
+- Accessibility: semantic markup, keyboard navigation, visible focus, readable contrast, reduced-motion support where applicable.
+- Performance: measure real bottlenecks; avoid unsupported speed claims.
+- CI: formatting, linting, type checks, tests, dependency/security checks, build as relevant. Failure blocks merge.
+- No fake fixes: do not disable lint/tests/security checks or silently remove features to make a pipeline green.
+- Release requires independent review, verified checks, rollback plan and authenticated owner approval.
+- No guarantee of zero bugs or perfect security is possible. State remaining risk.

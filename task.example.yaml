@@ -1,0 +1,22 @@
+id: TASK-001
+title: Implement one scoped feature
+owner: developer
+priority: medium
+risk: medium
+objective: Deliver an independently reviewed change
+scope:
+  allowed_paths: ["src/example/"]
+  restricted_paths: [".env*", ".git/", "production/"]
+dependencies: []
+acceptance_criteria:
+  - Feature behavior verified by tests
+  - Accessibility and security reviewed
+validation:
+  - Record exact commands and real outcomes
+approval:
+  required: true
+deliverables:
+  - Code diff
+  - Test evidence
+  - Review report
+  - Rollback notes
